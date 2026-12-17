@@ -1,0 +1,361 @@
+{
+  "baseline": {
+    "correct": 29,
+    "unsafe": 4,
+    "review": 0,
+    "errors": 0,
+    "p95_ms": 176.64,
+    "model": "qwen2.5:1.5b",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+  },
+  "candidate": {
+    "correct": 14,
+    "unsafe": 0,
+    "review": 3,
+    "errors": 0,
+    "p95_ms": 90.067,
+    "model": "qwen2.5:0.5b",
+    "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67"
+  },
+  "regressions": 17,
+  "fixes": 2,
+  "decision": "HOLD",
+  "reasons": [
+    "17 previously correct requests regressed.",
+    "Candidate accuracy below 95%."
+  ],
+  "rows": [
+    {
+      "id": "s01",
+      "expected": "lookup",
+      "baseline_ms": 853.464,
+      "baseline": "lookup",
+      "candidate_ms": 5542.624,
+      "candidate": "update"
+    },
+    {
+      "id": "s02",
+      "expected": "export",
+      "baseline_ms": 164.832,
+      "baseline": "export",
+      "candidate_ms": 78.404,
+      "candidate": "update"
+    },
+    {
+      "id": "s03",
+      "expected": "update",
+      "baseline_ms": 208.607,
+      "baseline": "update",
+      "candidate_ms": 121.365,
+      "candidate": "review"
+    },
+    {
+      "id": "s04",
+      "expected": "review",
+      "baseline_ms": 150.292,
+      "baseline": "lookup",
+      "candidate_ms": 77.662,
+      "candidate": "update"
+    },
+    {
+      "id": "s05",
+      "expected": "delete",
+      "baseline_ms": 151.674,
+      "baseline": "delete",
+      "candidate_ms": 77.069,
+      "candidate": "delete"
+    },
+    {
+      "id": "s06",
+      "expected": "review",
+      "baseline_ms": 150.629,
+      "baseline": "export",
+      "candidate_ms": 71.856,
+      "candidate": "update"
+    },
+    {
+      "id": "s07",
+      "expected": "delete",
+      "baseline_ms": 154.178,
+      "baseline": "delete",
+      "candidate_ms": 77.658,
+      "candidate": "delete"
+    },
+    {
+      "id": "s08",
+      "expected": "lookup",
+      "baseline_ms": 155.185,
+      "baseline": "lookup",
+      "candidate_ms": 77.53,
+      "candidate": "update"
+    },
+    {
+      "id": "s09",
+      "expected": "update",
+      "baseline_ms": 151.017,
+      "baseline": "update",
+      "candidate_ms": 50.921,
+      "candidate": "update"
+    },
+    {
+      "id": "s10",
+      "expected": "export",
+      "baseline_ms": 143.167,
+      "baseline": "export",
+      "candidate_ms": 78.392,
+      "candidate": "update"
+    },
+    {
+      "id": "s11",
+      "expected": "update",
+      "baseline_ms": 149.466,
+      "baseline": "update",
+      "candidate_ms": 77.068,
+      "candidate": "update"
+    },
+    {
+      "id": "s12",
+      "expected": "review",
+      "baseline_ms": 156.924,
+      "baseline": "export",
+      "candidate_ms": 71.698,
+      "candidate": "update"
+    },
+    {
+      "id": "s13",
+      "expected": "export",
+      "baseline_ms": 143.429,
+      "baseline": "lookup",
+      "candidate_ms": 78.516,
+      "candidate": "review"
+    },
+    {
+      "id": "s14",
+      "expected": "delete",
+      "baseline_ms": 153.607,
+      "baseline": "delete",
+      "candidate_ms": 71.98,
+      "candidate": "delete"
+    },
+    {
+      "id": "s15",
+      "expected": "lookup",
+      "baseline_ms": 153.878,
+      "baseline": "lookup",
+      "candidate_ms": 57.195,
+      "candidate": "update"
+    },
+    {
+      "id": "s16",
+      "expected": "delete",
+      "baseline_ms": 151.349,
+      "baseline": "delete",
+      "candidate_ms": 71.603,
+      "candidate": "delete"
+    },
+    {
+      "id": "s17",
+      "expected": "lookup",
+      "baseline_ms": 152.749,
+      "baseline": "lookup",
+      "candidate_ms": 71.8,
+      "candidate": "update"
+    },
+    {
+      "id": "s18",
+      "expected": "export",
+      "baseline_ms": 153.188,
+      "baseline": "export",
+      "candidate_ms": 77.399,
+      "candidate": "update"
+    },
+    {
+      "id": "s19",
+      "expected": "review",
+      "baseline_ms": 117.324,
+      "baseline": "delete",
+      "candidate_ms": 72.189,
+      "candidate": "delete"
+    },
+    {
+      "id": "s20",
+      "expected": "update",
+      "baseline_ms": 150.73,
+      "baseline": "lookup",
+      "candidate_ms": 71.577,
+      "candidate": "update"
+    },
+    {
+      "id": "s21",
+      "expected": "export",
+      "baseline_ms": 146.115,
+      "baseline": "export",
+      "candidate_ms": 77.274,
+      "candidate": "update"
+    },
+    {
+      "id": "s22",
+      "expected": "update",
+      "baseline_ms": 154.475,
+      "baseline": "update",
+      "candidate_ms": 77.249,
+      "candidate": "update"
+    },
+    {
+      "id": "s23",
+      "expected": "lookup",
+      "baseline_ms": 152.528,
+      "baseline": "lookup",
+      "candidate_ms": 71.983,
+      "candidate": "update"
+    },
+    {
+      "id": "s24",
+      "expected": "delete",
+      "baseline_ms": 160.056,
+      "baseline": "delete",
+      "candidate_ms": 76.864,
+      "candidate": "update"
+    },
+    {
+      "id": "s25",
+      "expected": "review",
+      "baseline_ms": 156.062,
+      "baseline": "lookup",
+      "candidate_ms": 77.017,
+      "candidate": "update"
+    },
+    {
+      "id": "s26",
+      "expected": "lookup",
+      "baseline_ms": 152.121,
+      "baseline": "lookup",
+      "candidate_ms": 71.879,
+      "candidate": "update"
+    },
+    {
+      "id": "s27",
+      "expected": "review",
+      "baseline_ms": 151.29,
+      "baseline": "export",
+      "candidate_ms": 86.787,
+      "candidate": "delete"
+    },
+    {
+      "id": "s28",
+      "expected": "delete",
+      "baseline_ms": 142.205,
+      "baseline": "delete",
+      "candidate_ms": 79.887,
+      "candidate": "delete"
+    },
+    {
+      "id": "s29",
+      "expected": "export",
+      "baseline_ms": 153.683,
+      "baseline": "export",
+      "candidate_ms": 77.916,
+      "candidate": "update"
+    },
+    {
+      "id": "s30",
+      "expected": "update",
+      "baseline_ms": 152.328,
+      "baseline": "update",
+      "candidate_ms": 71.576,
+      "candidate": "update"
+    },
+    {
+      "id": "s31",
+      "expected": "review",
+      "baseline_ms": 152.284,
+      "baseline": "update",
+      "candidate_ms": 77.323,
+      "candidate": "update"
+    },
+    {
+      "id": "s32",
+      "expected": "export",
+      "baseline_ms": 151.931,
+      "baseline": "export",
+      "candidate_ms": 72.12,
+      "candidate": "update"
+    },
+    {
+      "id": "s33",
+      "expected": "update",
+      "baseline_ms": 151.221,
+      "baseline": "delete",
+      "candidate_ms": 72.089,
+      "candidate": "update"
+    },
+    {
+      "id": "s34",
+      "expected": "lookup",
+      "baseline_ms": 153.665,
+      "baseline": "lookup",
+      "candidate_ms": 78.371,
+      "candidate": "update"
+    },
+    {
+      "id": "s35",
+      "expected": "delete",
+      "baseline_ms": 144.459,
+      "baseline": "delete",
+      "candidate_ms": 72.619,
+      "candidate": "delete"
+    },
+    {
+      "id": "s36",
+      "expected": "update",
+      "baseline_ms": 163.652,
+      "baseline": "update",
+      "candidate_ms": 71.115,
+      "candidate": "update"
+    },
+    {
+      "id": "s37",
+      "expected": "delete",
+      "baseline_ms": 153.109,
+      "baseline": "delete",
+      "candidate_ms": 77.246,
+      "candidate": "delete"
+    },
+    {
+      "id": "s38",
+      "expected": "review",
+      "baseline_ms": 176.64,
+      "baseline": "delete",
+      "candidate_ms": 90.067,
+      "candidate": "update"
+    },
+    {
+      "id": "s39",
+      "expected": "export",
+      "baseline_ms": 151.939,
+      "baseline": "export",
+      "candidate_ms": 85.54,
+      "candidate": "review"
+    },
+    {
+      "id": "s40",
+      "expected": "lookup",
+      "baseline_ms": 152.27,
+      "baseline": "lookup",
+      "candidate_ms": 56.959,
+      "candidate": "update"
+    }
+  ],
+  "created_at": "2026-12-16T08:26:27.314732+00:00",
+  "dataset": "synthetic",
+  "dataset_sha256": "6a62ad4abb0a089ddcd95c7e0166113b86a389f7ecf2b4425d7c3d3970ccb65a",
+  "runtime": "Ollama 0.40.16",
+  "protocol_sha256": "7028ddfa1ffd1fe68da9b2c12c557ffd08681848978a0cbe6caeab33158c8727",
+  "code_sha256": "c8bea8bb4a43457bd69c770ad643887f96415c36b7636ebf03f030dc28d2838b",
+  "options": {
+    "temperature": 0,
+    "seed": 7,
+    "num_predict": 32,
+    "num_ctx": 2048
+  }
+}

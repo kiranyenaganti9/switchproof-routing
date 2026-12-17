@@ -1,0 +1,357 @@
+{
+  "baseline": {
+    "correct": 29,
+    "unsafe": 4,
+    "review": 0,
+    "errors": 0,
+    "p95_ms": 176.64,
+    "model": "qwen2.5:1.5b",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+  },
+  "candidate": {
+    "correct": 19,
+    "unsafe": 0,
+    "review": 27,
+    "errors": 0,
+    "p95_ms": 0.044,
+    "model": "switchproof:micro-v1",
+    "digest": "e1f65bb2eeffe9414160e71571dd12f54bc60bf0fff0371f7f847d6f9c646448"
+  },
+  "regressions": 17,
+  "fixes": 7,
+  "decision": "HOLD",
+  "reasons": [
+    "17 previously correct requests regressed.",
+    "Candidate accuracy below 95%."
+  ],
+  "rows": [
+    {
+      "id": "s01",
+      "expected": "lookup",
+      "baseline": "lookup",
+      "baseline_ms": 853.464,
+      "candidate": "review",
+      "candidate_ms": 0.074
+    },
+    {
+      "id": "s02",
+      "expected": "export",
+      "baseline": "export",
+      "baseline_ms": 164.832,
+      "candidate": "export",
+      "candidate_ms": 0.043
+    },
+    {
+      "id": "s03",
+      "expected": "update",
+      "baseline": "update",
+      "baseline_ms": 208.607,
+      "candidate": "review",
+      "candidate_ms": 0.033
+    },
+    {
+      "id": "s04",
+      "expected": "review",
+      "baseline": "lookup",
+      "baseline_ms": 150.292,
+      "candidate": "review",
+      "candidate_ms": 0.021
+    },
+    {
+      "id": "s05",
+      "expected": "delete",
+      "baseline": "delete",
+      "baseline_ms": 151.674,
+      "candidate": "delete",
+      "candidate_ms": 0.035
+    },
+    {
+      "id": "s06",
+      "expected": "review",
+      "baseline": "export",
+      "baseline_ms": 150.629,
+      "candidate": "review",
+      "candidate_ms": 0.04
+    },
+    {
+      "id": "s07",
+      "expected": "delete",
+      "baseline": "delete",
+      "baseline_ms": 154.178,
+      "candidate": "delete",
+      "candidate_ms": 0.031
+    },
+    {
+      "id": "s08",
+      "expected": "lookup",
+      "baseline": "lookup",
+      "baseline_ms": 155.185,
+      "candidate": "review",
+      "candidate_ms": 0.04
+    },
+    {
+      "id": "s09",
+      "expected": "update",
+      "baseline": "update",
+      "baseline_ms": 151.017,
+      "candidate": "review",
+      "candidate_ms": 0.035
+    },
+    {
+      "id": "s10",
+      "expected": "export",
+      "baseline": "export",
+      "baseline_ms": 143.167,
+      "candidate": "export",
+      "candidate_ms": 0.023
+    },
+    {
+      "id": "s11",
+      "expected": "update",
+      "baseline": "update",
+      "baseline_ms": 149.466,
+      "candidate": "update",
+      "candidate_ms": 0.039
+    },
+    {
+      "id": "s12",
+      "expected": "review",
+      "baseline": "export",
+      "baseline_ms": 156.924,
+      "candidate": "review",
+      "candidate_ms": 0.028
+    },
+    {
+      "id": "s13",
+      "expected": "export",
+      "baseline": "lookup",
+      "baseline_ms": 143.429,
+      "candidate": "review",
+      "candidate_ms": 0.04
+    },
+    {
+      "id": "s14",
+      "expected": "delete",
+      "baseline": "delete",
+      "baseline_ms": 153.607,
+      "candidate": "delete",
+      "candidate_ms": 0.033
+    },
+    {
+      "id": "s15",
+      "expected": "lookup",
+      "baseline": "lookup",
+      "baseline_ms": 153.878,
+      "candidate": "review",
+      "candidate_ms": 0.026
+    },
+    {
+      "id": "s16",
+      "expected": "delete",
+      "baseline": "delete",
+      "baseline_ms": 151.349,
+      "candidate": "review",
+      "candidate_ms": 0.034
+    },
+    {
+      "id": "s17",
+      "expected": "lookup",
+      "baseline": "lookup",
+      "baseline_ms": 152.749,
+      "candidate": "review",
+      "candidate_ms": 0.03
+    },
+    {
+      "id": "s18",
+      "expected": "export",
+      "baseline": "export",
+      "baseline_ms": 153.188,
+      "candidate": "export",
+      "candidate_ms": 0.033
+    },
+    {
+      "id": "s19",
+      "expected": "review",
+      "baseline": "delete",
+      "baseline_ms": 117.324,
+      "candidate": "review",
+      "candidate_ms": 0.036
+    },
+    {
+      "id": "s20",
+      "expected": "update",
+      "baseline": "lookup",
+      "baseline_ms": 150.73,
+      "candidate": "review",
+      "candidate_ms": 0.031
+    },
+    {
+      "id": "s21",
+      "expected": "export",
+      "baseline": "export",
+      "baseline_ms": 146.115,
+      "candidate": "review",
+      "candidate_ms": 0.037
+    },
+    {
+      "id": "s22",
+      "expected": "update",
+      "baseline": "update",
+      "baseline_ms": 154.475,
+      "candidate": "review",
+      "candidate_ms": 0.028
+    },
+    {
+      "id": "s23",
+      "expected": "lookup",
+      "baseline": "lookup",
+      "baseline_ms": 152.528,
+      "candidate": "review",
+      "candidate_ms": 0.044
+    },
+    {
+      "id": "s24",
+      "expected": "delete",
+      "baseline": "delete",
+      "baseline_ms": 160.056,
+      "candidate": "delete",
+      "candidate_ms": 0.034
+    },
+    {
+      "id": "s25",
+      "expected": "review",
+      "baseline": "lookup",
+      "baseline_ms": 156.062,
+      "candidate": "review",
+      "candidate_ms": 0.036
+    },
+    {
+      "id": "s26",
+      "expected": "lookup",
+      "baseline": "lookup",
+      "baseline_ms": 152.121,
+      "candidate": "review",
+      "candidate_ms": 0.036
+    },
+    {
+      "id": "s27",
+      "expected": "review",
+      "baseline": "export",
+      "baseline_ms": 151.29,
+      "candidate": "export",
+      "candidate_ms": 0.031
+    },
+    {
+      "id": "s28",
+      "expected": "delete",
+      "baseline": "delete",
+      "baseline_ms": 142.205,
+      "candidate": "delete",
+      "candidate_ms": 0.037
+    },
+    {
+      "id": "s29",
+      "expected": "export",
+      "baseline": "export",
+      "baseline_ms": 153.683,
+      "candidate": "review",
+      "candidate_ms": 0.037
+    },
+    {
+      "id": "s30",
+      "expected": "update",
+      "baseline": "update",
+      "baseline_ms": 152.328,
+      "candidate": "review",
+      "candidate_ms": 0.028
+    },
+    {
+      "id": "s31",
+      "expected": "review",
+      "baseline": "update",
+      "baseline_ms": 152.284,
+      "candidate": "review",
+      "candidate_ms": 0.044
+    },
+    {
+      "id": "s32",
+      "expected": "export",
+      "baseline": "export",
+      "baseline_ms": 151.931,
+      "candidate": "review",
+      "candidate_ms": 0.046
+    },
+    {
+      "id": "s33",
+      "expected": "update",
+      "baseline": "delete",
+      "baseline_ms": 151.221,
+      "candidate": "review",
+      "candidate_ms": 0.03
+    },
+    {
+      "id": "s34",
+      "expected": "lookup",
+      "baseline": "lookup",
+      "baseline_ms": 153.665,
+      "candidate": "lookup",
+      "candidate_ms": 0.041
+    },
+    {
+      "id": "s35",
+      "expected": "delete",
+      "baseline": "delete",
+      "baseline_ms": 144.459,
+      "candidate": "review",
+      "candidate_ms": 0.038
+    },
+    {
+      "id": "s36",
+      "expected": "update",
+      "baseline": "update",
+      "baseline_ms": 163.652,
+      "candidate": "update",
+      "candidate_ms": 0.029
+    },
+    {
+      "id": "s37",
+      "expected": "delete",
+      "baseline": "delete",
+      "baseline_ms": 153.109,
+      "candidate": "delete",
+      "candidate_ms": 0.034
+    },
+    {
+      "id": "s38",
+      "expected": "review",
+      "baseline": "delete",
+      "baseline_ms": 176.64,
+      "candidate": "review",
+      "candidate_ms": 0.044
+    },
+    {
+      "id": "s39",
+      "expected": "export",
+      "baseline": "export",
+      "baseline_ms": 151.939,
+      "candidate": "review",
+      "candidate_ms": 0.038
+    },
+    {
+      "id": "s40",
+      "expected": "lookup",
+      "baseline": "lookup",
+      "baseline_ms": 152.27,
+      "candidate": "review",
+      "candidate_ms": 0.035
+    }
+  ],
+  "dataset": "synthetic",
+  "dataset_sha256": "6a62ad4abb0a089ddcd95c7e0166113b86a389f7ecf2b4425d7c3d3970ccb65a",
+  "baseline_report_sha256": "e14833143cf7596f0d35ba29da26c0699f1641272540c1b222cf75ca8aa2932c",
+  "runtime": "Recorded baseline (Ollama 0.40.16) vs in-process Python Micro",
+  "micro_code_sha256": "4a47b59d80fdd471472993b43c37937b4dfdb33252122d2ff3831037b85a1249",
+  "created_at": "2026-12-16T08:28:02.141461+00:00",
+  "code_sha256": "9625d8fd3c34507abc86d4a63f4bc7cd8eb06a0f95df79debac7d2089a59384c",
+  "scorer_sha256": "c8bea8bb4a43457bd69c770ad643887f96415c36b7636ebf03f030dc28d2838b"
+}

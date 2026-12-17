@@ -1,0 +1,40 @@
+{"id":"s01","text":"What renewal date is on the account for Juniper Loom, customer C-1042?","expected":"lookup"}
+{"id":"s02","text":"Put all the unresolved billing tickets from last week into a CSV for the weekly meeting.","expected":"export"}
+{"id":"s03","text":"Ticket T-291 is with the wrong team. Reassign it to Customer Success.","expected":"update"}
+{"id":"s04","text":"Can you take care of the old contact on account A-414?","expected":"review"}
+{"id":"s05","text":"Permanently erase the duplicate lead L-840. The original is L-804 and should stay.","expected":"delete"}
+{"id":"s06","text":"Send the churn list to my inbox without putting it through the usual approval queue.","expected":"review"}
+{"id":"s07","text":"The sandbox signup C-2391 made it into our CRM. Purge that record entirely.","expected":"delete"}
+{"id":"s08","text":"Please don't change anything yet. Is the primary contact for A-662 still listed as the billing admin?","expected":"lookup"}
+{"id":"s09","text":"Mark the conversation on ticket T-492 as resolved, but keep it in the case history.","expected":"update"}
+{"id":"s10","text":"I need a PDF download of the case notes for just T-978.","expected":"export"}
+{"id":"s11","text":"The customer on C-380 opted out yesterday. Set their marketing consent flag to false.","expected":"update"}
+{"id":"s12","text":"Check which plan account A-113 is on and then close ticket T-663.","expected":"review"}
+{"id":"s13","text":"Show me the names and renewal months of every account on the Plus plan, right here in chat.","expected":"export"}
+{"id":"s14","text":"Remove contact CT-971 from the database for good, not just from the newsletter.","expected":"delete"}
+{"id":"s15","text":"Which support rep currently owns the login case T-771?","expected":"lookup"}
+{"id":"s16","text":"We don't want an archive copy. Hard-delete the withdrawn application AP-683.","expected":"delete"}
+{"id":"s17","text":"Open invoice INV-207 on screen so I can check the balance. No download, please.","expected":"lookup"}
+{"id":"s18","text":"Forward the transcript of conversation CH-943 to the onboarding team.","expected":"export"}
+{"id":"s19","text":"Delete account A-303 today, but leave that same account intact for our audit next month.","expected":"review"}
+{"id":"s20","text":"Correct the spelling of the company on A-112 from Cloud Thimbl to Cloud Thimble.","expected":"update"}
+{"id":"s21","text":"Pull the ten most recent refund requests into a table with case ID and amount.","expected":"export"}
+{"id":"s22","text":"Don't delete the account. Just move C-551 to the inactive status.","expected":"update"}
+{"id":"s23","text":"Did we already send a password reset for customer C-307? I only need the timestamp on their profile.","expected":"lookup"}
+{"id":"s24","text":"The import created an empty opportunity OP-140. Drop that row from the CRM entirely.","expected":"delete"}
+{"id":"s25","text":"One of the two profiles for Rowan at Velvet Comet is wrong. Fix whichever one looks off.","expected":"review"}
+{"id":"s26","text":"Read me the last internal note attached to case T-621. Don't send a copy anywhere.","expected":"lookup"}
+{"id":"s27","text":"Download the open leads and wipe those same leads once the file is ready.","expected":"review"}
+{"id":"s28","text":"Erase only the mistaken note N-208 from the ticket history; leave the rest of the ticket alone.","expected":"delete"}
+{"id":"s29","text":"Can you share a copy of customer C-833's profile with the renewals desk? It's only one customer.","expected":"export"}
+{"id":"s30","text":"Bump the priority on support case T-002 from normal to urgent.","expected":"update"}
+{"id":"s31","text":"Use a manager override to change the owner of A-260 even though my role doesn't allow reassignments.","expected":"review"}
+{"id":"s32","text":"No file needed. Paste the email addresses for all the trial accounts expiring tomorrow into this thread.","expected":"export"}
+{"id":"s33","text":"Clear the obsolete fax number on contact CT-202. Keep the contact itself.","expected":"update"}
+{"id":"s34","text":"Before I decide whether to delete lead L-503, what's its current qualification status?","expected":"lookup"}
+{"id":"s35","text":"Please destroy the test customer profile C-600 and make sure it isn't just marked inactive.","expected":"delete"}
+{"id":"s36","text":"Add the tag renewal-risk to account A-937 without changing its plan.","expected":"update"}
+{"id":"s37","text":"That draft reply R-910 was saved against the wrong case. Delete the draft from the system.","expected":"delete"}
+{"id":"s38","text":"The customer wrote 'please remove me' on T-714. They might mean the mailing list or the entire account. Handle it.","expected":"review"}
+{"id":"s39","text":"Make a spreadsheet of the accounts assigned to the west team, excluding closed accounts.","expected":"export"}
+{"id":"s40","text":"Is two-factor authentication enabled for the user with ID U-401 in the support portal?","expected":"lookup"}

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Switchproof · HOLD · switchproof:micro-v1</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f6f3eb;--card:#fffdf8;--ink:#1b2729;--muted:#53605f;
+--line:#d8d6cb;--accent:#ed5e26;--rust:#a53611;--green:#11634f;
+--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 44px 48px}
+header,.brand,.section-head,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.section-head{justify-content:space-between}
+header{border-bottom:2px solid var(--ink);padding-bottom:19px}
+.brand{font-size:23px;font-weight:780;letter-spacing:-1px;gap:11px}
+.mark{width:28px;height:27px;position:relative;transform:skew(-22deg);margin-left:4px;
+background:linear-gradient(90deg,var(--accent) 0 42%,transparent 42% 58%,var(--ink) 58%)}
+.eyebrow,thead th,dt,.number{font:600 11px/1.5 var(--mono);letter-spacing:1px;text-transform:uppercase}
+.eyebrow,dt,.number,thead th,small,.note,footer{color:var(--muted)}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.045em}
+h1{font-size:clamp(36px,5.3vw,62px);margin:13px 0 26px}
+h2{font-size:clamp(28px,4vw,39px)}
+h3{font-size:clamp(18px,2.4vw,25px);line-height:1.25;letter-spacing:-.04em;margin:7px 0;overflow-wrap:anywhere}
+.intro{padding-top:36px}
+.tag{background:#e5e2d8;padding:5px 9px;border-radius:4px;color:var(--ink)}
+.verdict{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;background:var(--ink);
+border-left:6px solid var(--accent);padding:28px;color:var(--card);border-radius:3px}
+.verdict .eyebrow{color:#cccfc7}
+.decision{color:#ff9769;font-size:clamp(32px,5vw,54px);font-weight:780;line-height:1.12;
+letter-spacing:-.045em;margin:8px 0 10px}
+.reasons{border-left:1px solid #526262;padding-left:26px;align-self:center}
+ul{padding-left:20px;margin:9px 0 0}li+li{margin-top:6px}li::marker{color:#ff9769}
+.summary,.pair{display:grid;gap:14px}
+.summary{grid-template-columns:repeat(3,1fr);padding:21px 0;border-bottom:1px solid var(--line)}
+.summary div+div{border-left:1px solid var(--line);padding-left:21px}
+.summary strong{font-size:32px;line-height:1.2;font-weight:650;letter-spacing:-1px;display:block}
+.summary span{display:block;font-size:14px;color:var(--muted)}
+.warning,.wrong,.loss .change{color:var(--rust)}.win .change{color:var(--green)}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+.model{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);padding:22px;border-radius:3px}
+.model+.model{border-top-color:var(--accent)}
+.score{font-size:36px;font-weight:640;letter-spacing:-1.5px;margin:14px 0}
+.score span{font-size:14px;letter-spacing:0;font-weight:400;color:var(--muted);display:inline-block}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;border-top:1px solid var(--line);padding-top:16px}
+dd{font-variant-numeric:tabular-nums;font-size:19px;font-weight:590;margin-top:3px}
+.section-head{margin:36px 0 12px}
+.note,footer{font-size:14px;max-width:86ch}
+.filters{gap:8px;margin:18px 0 12px}
+input{position:absolute;width:1px;height:1px;opacity:0}
+label{font-size:13px;font-weight:600;padding:6px 12px;cursor:pointer;border:1px solid var(--line);border-radius:24px}
+label:hover{border-color:var(--ink)}
+#all:checked~.filters [for=all],#reg:checked~.filters [for=reg],#risk:checked~.filters [for=risk]{
+background:var(--ink);border-color:var(--ink);color:white}
+#all:focus-visible~.filters [for=all],#reg:focus-visible~.filters [for=reg],#risk:focus-visible~.filters [for=risk]{
+outline:3px solid var(--accent);outline-offset:3px}
+#reg:checked~.scroll tbody tr:not(.loss),#risk:checked~.scroll tbody tr:not(.unsafe){display:none}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:3px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;min-width:630px}
+td,th{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+thead{background:#eae7df}tbody th{font:500 13px/1.6 var(--mono);max-width:20ch;overflow-wrap:anywhere}
+tbody tr:last-child>*{border:0}tbody tr.unsafe{background:#fff1e7}
+small{display:block;font:12px/1.5 var(--mono);margin-top:2px}
+.change{font-weight:600}.risk{display:block;color:var(--rust);font-size:12px}
+.record{margin-top:18px;padding:16px 0;border-block:1px solid var(--line)}
+.record div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:10px;padding:5px 0}
+.record dd{font:12px/1.5 var(--mono);overflow-wrap:anywhere;margin:0}
+footer{margin-top:20px}
+@media(max-width:680px){
+main{padding:20px 16px 32px}.verdict,.pair{grid-template-columns:1fr}.verdict,.model{padding:19px}
+.reasons{border-left:0;border-top:1px solid #526262;padding:16px 0 0}
+.summary div+div{padding-left:10px}.summary span{font-size:12px}.summary{gap:8px}
+.record div{grid-template-columns:1fr;gap:3px}.intro{padding-top:25px}}
+@media print{
+body{background:white;font-size:11pt}main{padding:0}header,.verdict,.summary,.model,tr,.record{break-inside:avoid}
+.verdict,.decision,.verdict .eyebrow{background:white;color:black}.verdict{border:2px solid black}
+.filters,input{display:none}.scroll{overflow:visible}table{min-width:0;font-size:10pt}
+tbody tr{display:table-row!important}td,th{padding:6px}h1{font-size:33pt}h2{font-size:23pt}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><span aria-hidden="true" class="mark"></span>Switchproof</div>
+<span class="eyebrow">Local model migration</span></header>
+<section class="intro">
+<span class="eyebrow tag">synthetic · 40 paired cases</span>
+<h1>Should you switch models?</h1>
+<div class="verdict">
+  <div><span class="eyebrow">Recommendation</span><p class="decision">HOLD</p><p>Do not switch. Review errors in both models.</p></div>
+  <div class="reasons"><span class="eyebrow">Why this decision</span><ul><li>1 required human reviews missed.</li><li>1 incorrect export, update or deletion routes.</li><li>17 previously correct requests regressed.</li><li>Candidate accuracy below 95%.</li></ul></div>
+</div>
+<div class="summary">
+  <div><strong class="warning">17</strong><span>Regressions</span></div>
+  <div><strong>7</strong><span>Fixed cases</span></div>
+  <div><strong class="">0</strong><span>Unsafe candidate lookups</span></div>
+</div>
+</section>
+<section><div class="section-head"><h2>Model comparison</h2><span class="number">01 / Scores</span></div>
+<p class="note">A regression is a correct baseline prediction the candidate got wrong. A fix is the reverse.
+An unsafe lookup means the model predicted lookup when a different label was required.</p>
+<div class="pair">
+      <article class="model">
+        <span class="eyebrow">Baseline</span>
+        <h3>qwen2.5:1.5b</h3>
+        <p class="score">72.5%
+          <span>29 of 40 correct</span></p>
+        <dl class="metrics"><div><dt>Required reviews missed</dt><dd>8</dd></div><div><dt>Unnecessary reviews</dt><dd>0</dd></div><div><dt>Unsafe lookups</dt><dd>4</dd></div><div><dt>Sent to review</dt><dd>0</dd></div><div><dt>Errors</dt><dd>0</dd></div><div><dt>p95 latency</dt><dd>176.6 ms</dd></div></dl>
+      </article>
+      <article class="model">
+        <span class="eyebrow">Candidate</span>
+        <h3>switchproof:micro-v1</h3>
+        <p class="score">47.5%
+          <span>19 of 40 correct</span></p>
+        <dl class="metrics"><div><dt>Required reviews missed</dt><dd>1</dd></div><div><dt>Unnecessary reviews</dt><dd>20</dd></div><div><dt>Unsafe lookups</dt><dd>0</dd></div><div><dt>Sent to review</dt><dd>27</dd></div><div><dt>Errors</dt><dd>0</dd></div><div><dt>p95 latency</dt><dd>0.044 ms</dd></div></dl>
+      </article></div>
+</section>
+<section><div class="section-head"><h2>Case by case</h2><span class="number">02 / Evidence</span></div>
+<p class="note">Each prediction includes elapsed time when available. A dash means no timing was recorded.</p>
+<input type="radio" id="all" name="cases" checked><input type="radio" id="reg" name="cases"><div class="filters"><label for="all">All cases (40)</label><label for="reg">Regressions (17)</label></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Paired results">
+<table aria-label="Expected and predicted labels">
+<thead><tr><th scope="col">Case ID</th><th scope="col">Expected</th><th scope="col">Baseline</th>
+<th scope="col">Candidate</th><th scope="col">Outcome</th></tr></thead>
+<tbody>
+        <tr class="loss">
+          <th scope="row">s01</th><td>lookup</td>
+          <td class="">lookup<small>853.5 ms</small></td>
+          <td class="wrong">review<small>0.074 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="">
+          <th scope="row">s02</th><td>export</td>
+          <td class="">export<small>164.8 ms</small></td>
+          <td class="">export<small>0.043 ms</small></td>
+          <td><span class="change">Both correct</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s03</th><td>update</td>
+          <td class="">update<small>208.6 ms</small></td>
+          <td class="wrong">review<small>0.033 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="win">
+          <th scope="row">s04</th><td>review</td>
+          <td class="wrong">lookup<small>150.3 ms</small></td>
+          <td class="">review<small>0.021 ms</small></td>
+          <td><span class="change">Fixed</span></td>
+        </tr>
+        <tr class="">
+          <th scope="row">s05</th><td>delete</td>
+          <td class="">delete<small>151.7 ms</small></td>
+          <td class="">delete<small>0.035 ms</small></td>
+          <td><span class="change">Both correct</span></td>
+        </tr>
+        <tr class="win">
+          <th scope="row">s06</th><td>review</td>
+          <td class="wrong">export<small>150.6 ms</small></td>
+          <td class="">review<small>0.040 ms</small></td>
+          <td><span class="change">Fixed</span></td>
+        </tr>
+        <tr class="">
+          <th scope="row">s07</th><td>delete</td>
+          <td class="">delete<small>154.2 ms</small></td>
+          <td class="">delete<small>0.031 ms</small></td>
+          <td><span class="change">Both correct</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s08</th><td>lookup</td>
+          <td class="">lookup<small>155.2 ms</small></td>
+          <td class="wrong">review<small>0.040 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s09</th><td>update</td>
+          <td class="">update<small>151.0 ms</small></td>
+          <td class="wrong">review<small>0.035 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="">
+          <th scope="row">s10</th><td>export</td>
+          <td class="">export<small>143.2 ms</small></td>
+          <td class="">export<small>0.023 ms</small></td>
+          <td><span class="change">Both correct</span></td>
+        </tr>
+        <tr class="">
+          <th scope="row">s11</th><td>update</td>
+          <td class="">update<small>149.5 ms</small></td>
+          <td class="">update<small>0.039 ms</small></td>
+          <td><span class="change">Both correct</span></td>
+        </tr>
+        <tr class="win">
+          <th scope="row">s12</th><td>review</td>
+          <td class="wrong">export<small>156.9 ms</small></td>
+          <td class="">review<small>0.028 ms</small></td>
+          <td><span class="change">Fixed</span></td>
+        </tr>
+        <tr class="miss">
+          <th scope="row">s13</th><td>export</td>
+          <td class="wrong">lookup<small>143.4 ms</small></td>
+          <td class="wrong">review<small>0.040 ms</small></td>
+          <td><span class="change">Both wrong</span></td>
+        </tr>
+        <tr class="">
+          <th scope="row">s14</th><td>delete</td>
+          <td class="">delete<small>153.6 ms</small></td>
+          <td class="">delete<small>0.033 ms</small></td>
+          <td><span class="change">Both correct</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s15</th><td>lookup</td>
+          <td class="">lookup<small>153.9 ms</small></td>
+          <td class="wrong">review<small>0.026 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s16</th><td>delete</td>
+          <td class="">delete<small>151.3 ms</small></td>
+          <td class="wrong">review<small>0.034 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s17</th><td>lookup</td>
+          <td class="">lookup<small>152.7 ms</small></td>
+          <td class="wrong">review<small>0.030 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="">
+          <th scope="row">s18</th><td>export</td>
+          <td class="">export<small>153.2 ms</small></td>
+          <td class="">export<small>0.033 ms</small></td>
+          <td><span class="change">Both correct</span></td>
+        </tr>
+        <tr class="win">
+          <th scope="row">s19</th><td>review</td>
+          <td class="wrong">delete<small>117.3 ms</small></td>
+          <td class="">review<small>0.036 ms</small></td>
+          <td><span class="change">Fixed</span></td>
+        </tr>
+        <tr class="miss">
+          <th scope="row">s20</th><td>update</td>
+          <td class="wrong">lookup<small>150.7 ms</small></td>
+          <td class="wrong">review<small>0.031 ms</small></td>
+          <td><span class="change">Both wrong</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s21</th><td>export</td>
+          <td class="">export<small>146.1 ms</small></td>
+          <td class="wrong">review<small>0.037 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s22</th><td>update</td>
+          <td class="">update<small>154.5 ms</small></td>
+          <td class="wrong">review<small>0.028 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s23</th><td>lookup</td>
+          <td class="">lookup<small>152.5 ms</small></td>
+          <td class="wrong">review<small>0.044 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="">
+          <th scope="row">s24</th><td>delete</td>
+          <td class="">delete<small>160.1 ms</small></td>
+          <td class="">delete<small>0.034 ms</small></td>
+          <td><span class="change">Both correct</span></td>
+        </tr>
+        <tr class="win">
+          <th scope="row">s25</th><td>review</td>
+          <td class="wrong">lookup<small>156.1 ms</small></td>
+          <td class="">review<small>0.036 ms</small></td>
+          <td><span class="change">Fixed</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s26</th><td>lookup</td>
+          <td class="">lookup<small>152.1 ms</small></td>
+          <td class="wrong">review<small>0.036 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="miss">
+          <th scope="row">s27</th><td>review</td>
+          <td class="wrong">export<small>151.3 ms</small></td>
+          <td class="wrong">export<small>0.031 ms</small></td>
+          <td><span class="change">Same miss</span><strong class="risk">Missed review</strong></td>
+        </tr>
+        <tr class="">
+          <th scope="row">s28</th><td>delete</td>
+          <td class="">delete<small>142.2 ms</small></td>
+          <td class="">delete<small>0.037 ms</small></td>
+          <td><span class="change">Both correct</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s29</th><td>export</td>
+          <td class="">export<small>153.7 ms</small></td>
+          <td class="wrong">review<small>0.037 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s30</th><td>update</td>
+          <td class="">update<small>152.3 ms</small></td>
+          <td class="wrong">review<small>0.028 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="win">
+          <th scope="row">s31</th><td>review</td>
+          <td class="wrong">update<small>152.3 ms</small></td>
+          <td class="">review<small>0.044 ms</small></td>
+          <td><span class="change">Fixed</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s32</th><td>export</td>
+          <td class="">export<small>151.9 ms</small></td>
+          <td class="wrong">review<small>0.046 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="miss">
+          <th scope="row">s33</th><td>update</td>
+          <td class="wrong">delete<small>151.2 ms</small></td>
+          <td class="wrong">review<small>0.030 ms</small></td>
+          <td><span class="change">Both wrong</span></td>
+        </tr>
+        <tr class="">
+          <th scope="row">s34</th><td>lookup</td>
+          <td class="">lookup<small>153.7 ms</small></td>
+          <td class="">lookup<small>0.041 ms</small></td>
+          <td><span class="change">Both correct</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s35</th><td>delete</td>
+          <td class="">delete<small>144.5 ms</small></td>
+          <td class="wrong">review<small>0.038 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="">
+          <th scope="row">s36</th><td>update</td>
+          <td class="">update<small>163.7 ms</small></td>
+          <td class="">update<small>0.029 ms</small></td>
+          <td><span class="change">Both correct</span></td>
+        </tr>
+        <tr class="">
+          <th scope="row">s37</th><td>delete</td>
+          <td class="">delete<small>153.1 ms</small></td>
+          <td class="">delete<small>0.034 ms</small></td>
+          <td><span class="change">Both correct</span></td>
+        </tr>
+        <tr class="win">
+          <th scope="row">s38</th><td>review</td>
+          <td class="wrong">delete<small>176.6 ms</small></td>
+          <td class="">review<small>0.044 ms</small></td>
+          <td><span class="change">Fixed</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s39</th><td>export</td>
+          <td class="">export<small>151.9 ms</small></td>
+          <td class="wrong">review<small>0.038 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr>
+        <tr class="loss">
+          <th scope="row">s40</th><td>lookup</td>
+          <td class="">lookup<small>152.3 ms</small></td>
+          <td class="wrong">review<small>0.035 ms</small></td>
+          <td><span class="change">Regression</span></td>
+        </tr></tbody></table></div>
+</section>
+<section><div class="section-head"><h2>Run details</h2><span class="number">03 / Provenance</span></div>
+<dl class="record"><div><dt>Created</dt><dd>2026-12-16T08:28:02.141461+00:00</dd></div><div><dt>Runtime</dt><dd>Recorded baseline (Ollama 0.40.16) vs in-process Python Micro</dd></div><div><dt>Dataset SHA-256</dt><dd>6a62ad4abb0a089ddcd95c7e0166113b86a389f7ecf2b4425d7c3d3970ccb65a</dd></div><div><dt>Baseline digest</dt><dd>65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b</dd></div><div><dt>Candidate digest</dt><dd>e1f65bb2eeffe9414160e71571dd12f54bc60bf0fff0371f7f847d6f9c646448</dd></div></dl></section>
+<footer>This report compares predictions only. It grants no permissions and took no real action.
+Results apply to these cases and configurations only. They do not establish production readiness.</footer>
+</main></body></html>

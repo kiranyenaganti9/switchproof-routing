@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Switchproof Routing | Compare support classifiers</title>
+<meta name="description" content="Which tickets will your new model get wrong? Compare paired labels and inspect regressions in your browser.">
+<meta name="theme-color" content="#0b4238">
+<meta property="og:title" content="Switchproof Routing | Compare support classifiers"><meta property="og:type" content="website">
+<meta property="og:description" content="Which tickets will your new model get wrong? Compare paired labels and inspect regressions in your browser.">
+<meta property="og:url" content="https://www.kiranyenaganti.com/switchproof-routing/">
+<meta property="og:image" content="https://www.kiranyenaganti.com/switchproof-routing/preview.png">
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript>Enable JavaScript for this offline-capable tool. No data is sent for processing.</noscript>
+<header><div class="wrap"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b4238"/><path d="M8 11h6c8 0 5 18 13 18h5M8 29h6c8 0 5-18 13-18h5" stroke="#81edb4" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="31" cy="11" r="3.8" fill="#fff"/><circle cx="9" cy="29" r="3.8" fill="#fff"/></svg> Switchproof Routing</div>
+<nav><a href="#rules">How it works</a><a class="extra" href="sample.csv" download>Sample CSV</a><a href="https://github.com/kiranyenaganti9/switchproof-routing">GitHub</a></nav></div></header>
+<main class="wrap">
+<section class="bar intro"><div><span class="eyebrow">Support model comparison</span>
+<h1>What breaks if you switch?</h1>
+<p>Compare the same requests across two classifiers. See which decisions improve, which get worse, and which still need a person.</p></div>
+<div class="actions"><button id="reset" hidden>Restore sample</button><button class="primary" id="open"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M3 12v5h14v-5M10 13V2m-5 5 5-5 5 5"/></svg>Import labels</button></div></section>
+<section class="panel" aria-label="Comparison summary">
+<div class="bar pad source"><div class="status"><span id="source" class="badge">Synthetic sample</span><span id="meta"></span></div><button class="quiet" id="download">Save JSON</button></div>
+<div class="overview"><section class="verdict"><div class="label">Recommendation</div><div id="verdict" aria-live="polite"></div><p id="summary"></p><details id="detail"><summary id="why">See reasons</summary><ul id="reasons"></ul></details></section>
+<section class="scores"><h2>Correct predictions</h2>
+<div class="metric"><div class="bar"><span id="base">Baseline</span><strong id="bval"></strong></div><progress id="b" aria-label="Baseline accuracy" max="100"></progress></div>
+<div class="metric"><div class="bar"><span id="cand">Candidate</span><strong id="cval"></strong></div><progress id="c" aria-label="Candidate accuracy" max="100"></progress></div></section></div>
+<div class="counts" id="counts"></div>
+</section>
+<section class="panel"><div class="pad"><div class="bar"><h2>Case review</h2><span id="visible" class="small" role="status"></span></div>
+<div class="tabs" id="tabs" aria-label="Filter cases"></div></div>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Comparison cases"><table><thead><tr><th>Case ID</th><th>Expected</th><th>Baseline</th><th>Candidate</th><th>Outcome</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty" class="empty" hidden>No cases match this filter.</p></div></section>
+<section id="rules" class="panel pad"><h2>How to read the decision</h2><p>Each row is one case. A regression means the baseline was correct and the candidate was wrong. A fix is the reverse. Check shared mistakes too.</p>
+<details><summary>What does a HOLD mean?</summary><p>Keep the candidate out of service. To advance to read-only shadow testing, it needs at least 95% accuracy, eight examples per intent, no regressions, missed reviews or incorrect action routes, and valid predictions on both sides. A SHADOW ONLY result is never production approval.</p></details>
+<details><summary>How do I prepare my labels?</summary><p>Use <code>id,expected,baseline,candidate</code>. Expected is the human decision, baseline the current prediction and candidate the proposed one. Allowed labels: lookup, export, update, delete, review. Use error for missing predictions. Include only anonymous IDs. <a href="sample.csv" download>Download the sample</a>.</p></details>
+<p class="small">The example is a balanced set of 40 invented tickets, not a forecast of live performance. Imported labels are scored in this tab. No models run and no tickets are changed.</p></section>
+<footer><span>© 2026 Kiran Yenaganti · All rights reserved</span><a href="https://github.com/kiranyenaganti9/switchproof-routing/issues/new?template=feedback.md">Give feedback on GitHub</a></footer>
+</main>
+<dialog id="import" aria-labelledby="heading"><h2 id="heading">Compare paired labels</h2><p>Choose or paste a CSV with 1–500 anonymous cases, up to 1 MiB. No ticket text, names or private IDs. Your data stays in this tab unless you save a report.</p>
+<code>id,expected,baseline,candidate</code><p class="small">Use lookup, export, update, delete or review. For a missing prediction use error.</p>
+<label for="file">CSV file</label><input id="file" type="file" accept=".csv,text/csv"><label for="csv">Or paste CSV</label><textarea id="csv" rows="6" spellcheck="false" autocomplete="off" placeholder="id,expected,baseline,candidate&#10;a01,lookup,lookup,update"></textarea>
+<div id="error" role="alert"></div><div class="bar"><a href="sample.csv" download>Sample CSV</a><div class="actions"><button id="cancel">Cancel</button><button id="submit" class="primary">Compare</button></div></div></dialog>
+<script src="local.js"></script><script src="scorer.js"></script><script src="example.js"></script><script src="app.js"></script>
+</body></html>
